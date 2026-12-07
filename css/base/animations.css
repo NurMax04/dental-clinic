@@ -1,0 +1,48 @@
+/*
+  Появление при прокрутке. Без JS всё видно сразу (класс .js ставится в <head>),
+  поэтому поисковики и пользователи без скриптов получают полный контент.
+*/
+.js .reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity .9s var(--ease),
+    transform .9s var(--ease);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@keyframes pulse-ring {
+  0%   { opacity: .7; transform: scale(1); }
+  70%, 100% { opacity: 0; transform: scale(1.35); }
+}
+
+@keyframes fade-down {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    transition-delay: 0s !important;
+  }
+  .js .reveal { opacity: 1; transform: none; }
+}

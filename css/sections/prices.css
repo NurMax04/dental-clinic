@@ -1,0 +1,74 @@
+.prices__box {
+  padding: clamp(20px, 3vw, 40px);
+  border-radius: var(--radius-l);
+  background: var(--c-paper);
+  border: 1px solid var(--c-line);
+}
+
+.prices__tabs {
+  position: relative;
+  display: flex;
+  gap: .25rem;
+  margin-bottom: 1.5rem;
+  padding: .3rem;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+  border-radius: var(--radius-pill);
+  background: var(--c-bg);
+  scrollbar-width: none;
+}
+.prices__tabs::-webkit-scrollbar { display: none; }
+
+.prices__tab {
+  position: relative;
+  z-index: 1;
+  padding: .65rem 1.25rem;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  font-size: .925rem;
+  white-space: nowrap;
+  color: var(--c-ink-2);
+  transition: color .3s;
+}
+.prices__tab[aria-selected="true"] { color: var(--c-paper); }
+.no-js .prices__tab[aria-selected="true"] { background: var(--c-green); }
+
+.prices__indicator {
+  position: absolute;
+  top: .3rem; bottom: .3rem;
+  left: 0;
+  width: 0;
+  border-radius: var(--radius-pill);
+  background: var(--c-green);
+  transition: transform .45s var(--ease), width .45s var(--ease);
+}
+
+.prices__panel { animation: fade-down .4s var(--ease); }
+
+.price-table th,
+.price-table td {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--c-line);
+  vertical-align: baseline;
+}
+.price-table th {
+  font-weight: 500;
+  text-align: left;
+  padding-right: 1rem;
+}
+.price-table td {
+  text-align: right;
+  font-weight: 700;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.price-table tr { transition: background-color .2s; }
+.price-table tr:hover th { color: var(--c-green-2); }
+
+.prices__note {
+  margin-top: 1.5rem;
+  font-size: .875rem;
+  color: var(--c-muted);
+  max-width: 70ch;
+}

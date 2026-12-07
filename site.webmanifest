@@ -1,0 +1,12 @@
+{
+  "name": "Стоматология Тау Дент",
+  "short_name": "Тау Дент",
+  "lang": "ru",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#F3EFE7",
+  "theme_color": "#1E4A42",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

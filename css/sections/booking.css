@@ -1,0 +1,127 @@
+.booking__grid {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  gap: clamp(40px, 6vw, 104px);
+  align-items: start;
+}
+.booking__aside .h2 { margin-bottom: 1.5rem; }
+.booking__aside .lead { margin-bottom: 2rem; }
+
+.booking__perks { display: grid; gap: .8rem; margin-bottom: 2.5rem; }
+.booking__perks li {
+  display: flex;
+  align-items: baseline;
+  gap: .8rem;
+  color: var(--c-ink-2);
+}
+.booking__perks li::before {
+  content: "";
+  flex: none;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--c-accent);
+  translate: 0 -2px;
+}
+
+.booking__call {
+  display: inline-flex;
+  flex-direction: column;
+  padding: 1.1rem 1.4rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--c-line);
+  transition: border-color .3s, background-color .3s;
+}
+.booking__call:hover { border-color: var(--c-green); background: var(--c-paper); }
+.booking__call span { font-size: .85rem; color: var(--c-muted); }
+.booking__call b { font-size: 1.3rem; }
+
+/* ---------- форма ---------- */
+.booking-form {
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(24px, 3.5vw, 44px);
+  border-radius: var(--radius-l);
+  background: var(--c-paper);
+  box-shadow: var(--shadow);
+}
+.booking-form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+
+.field { display: grid; gap: .45rem; }
+.field__label { font-size: .85rem; font-weight: 600; color: var(--c-ink-2); }
+.field__opt { font-weight: 400; color: var(--c-muted); }
+
+.field__input {
+  width: 100%;
+  min-height: 52px;
+  padding: .8rem 1rem;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-s);
+  background: var(--c-bg);
+  font-size: 1rem;
+  transition: border-color .2s, background-color .2s, box-shadow .2s;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.field__input::placeholder { color: #a5aca7; }
+.field__input:hover { border-color: #c4bcae; }
+.field__input:focus {
+  outline: none;
+  border-color: var(--c-green-2);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgb(43 98 87 / .12);
+}
+select.field__input {
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2348524f' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right .9rem center;
+  background-size: 18px;
+  cursor: pointer;
+}
+textarea.field__input { resize: vertical; min-height: 96px; }
+
+.field.is-invalid .field__input { border-color: var(--c-error); box-shadow: 0 0 0 4px rgb(179 54 31 / .1); }
+.field__error { min-height: 0; font-size: .8rem; color: var(--c-error); }
+.field__error:empty { display: none; }
+
+/* выбор: впервые / повторно */
+.field--choice { gap: .6rem; }
+.choice { display: flex; gap: .5rem; flex-wrap: wrap; }
+.choice__item { position: relative; cursor: pointer; }
+.choice__item input { position: absolute; opacity: 0; pointer-events: none; }
+.choice__item span {
+  display: block;
+  padding: .65rem 1.15rem;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-pill);
+  font-size: .925rem;
+  transition: background-color .25s, border-color .25s, color .25s;
+}
+.choice__item input:checked + span { background: var(--c-green); border-color: var(--c-green); color: var(--c-paper); }
+.choice__item input:focus-visible + span { outline: 2px solid var(--c-accent); outline-offset: 2px; }
+
+.consent { display: flex; gap: .7rem; align-items: flex-start; font-size: .85rem; color: var(--c-ink-2); cursor: pointer; }
+.consent input { width: 18px; height: 18px; margin-top: .15rem; accent-color: var(--c-green); flex: none; }
+
+.booking-form__success {
+  padding: 1rem 1.2rem;
+  border-radius: var(--radius-s);
+  background: rgb(31 168 85 / .1);
+  border: 1px solid rgb(31 168 85 / .3);
+  font-size: .925rem;
+  animation: fade-down .4s var(--ease);
+}
+.booking-form__success b { display: block; margin-bottom: .2rem; }
+
+.booking-form.is-shaking { animation: shake .4s; }
+@keyframes shake {
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+@media (max-width: 960px) {
+  .booking__grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .booking-form__row { grid-template-columns: 1fr; }
+}

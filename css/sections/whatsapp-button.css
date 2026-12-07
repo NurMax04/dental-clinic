@@ -1,0 +1,39 @@
+/* ---------- плавающая кнопка WhatsApp ---------- */
+.wa-float {
+  position: fixed;
+  right: clamp(16px, 3vw, 28px);
+  bottom: clamp(16px, 3vw, 28px);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  height: 58px;
+  padding: 0 17px;
+  border-radius: var(--radius-pill);
+  background: var(--c-wa);
+  color: #fff;
+  box-shadow: 0 10px 30px -8px rgb(31 168 85 / .55);
+  transform: translateY(140%);
+  transition: transform .5s var(--ease), box-shadow .3s;
+}
+.wa-float.is-shown { transform: none; }
+.wa-float svg { width: 24px; height: 24px; flex: none; }
+.wa-float__label {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: .92rem;
+  transition: max-width .4s var(--ease);
+}
+.wa-float:hover .wa-float__label { max-width: 140px; }
+.wa-float::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid var(--c-wa);
+  animation: pulse-ring 2.6s var(--ease) infinite;
+  pointer-events: none;
+}
+.no-js .wa-float { transform: none; }

@@ -1,0 +1,176 @@
+.hero {
+  position: relative;
+  padding-top: calc(var(--header-h) + clamp(40px, 7vw, 96px));
+  padding-bottom: clamp(56px, 7vw, 104px);
+  overflow: hidden;
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: center;
+}
+
+.hero__title {
+  font-size: var(--fs-h1);
+  margin-bottom: 1.75rem;
+}
+.hero__title em { white-space: nowrap; }
+
+.hero__lead {
+  max-width: 52ch;
+  font-size: var(--fs-lead);
+  color: var(--c-ink-2);
+  margin-bottom: 2.25rem;
+}
+
+.hero__cta { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: clamp(40px, 5vw, 64px); }
+
+.hero__facts {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: 1rem clamp(24px, 4vw, 56px);
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--c-line);
+}
+.hero__facts div { display: flex; flex-direction: column-reverse; }
+.hero__facts dd {
+  font-family: var(--ff-serif);
+  font-size: clamp(2rem, 1.6rem + 1.4vw, 2.75rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.hero__facts dt { margin-top: .4rem; font-size: .875rem; color: var(--c-muted); max-width: 14ch; line-height: 1.35; }
+
+/* ---------- визуальная часть ---------- */
+.hero__visual {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  max-width: 500px;
+  width: 100%;
+  justify-self: end;
+}
+
+.hero-art {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 240px 240px var(--radius-l) var(--radius-l);
+  background:
+    radial-gradient(120% 80% at 30% 10%, var(--c-green-2) 0%, transparent 60%),
+    var(--c-green);
+  overflow: hidden;
+}
+.hero-art__tooth {
+  width: 62%;
+  fill: none;
+  stroke: var(--c-accent-soft);
+  stroke-width: .45;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 2.6s .4s var(--ease-in-out) forwards;
+}
+.no-js .hero-art__tooth { stroke-dashoffset: 0; }
+
+.hero-art__orbit {
+  position: absolute;
+  width: 84%;
+  aspect-ratio: 1;
+  border: 1px dashed rgb(242 220 207 / .28);
+  border-radius: 50%;
+  animation: spin 60s linear infinite;
+}
+.hero-art__dot {
+  position: absolute;
+  top: 14%; right: 18%;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--c-accent);
+  box-shadow: 0 0 0 8px rgb(200 100 63 / .18);
+  animation: float 5s ease-in-out infinite;
+}
+
+/* карточка плана лечения */
+.plan-card {
+  position: absolute;
+  left: -12%;
+  bottom: 9%;
+  width: min(300px, 78%);
+  padding: 1.15rem 1.25rem 1.1rem;
+  border-radius: var(--radius);
+  background: var(--c-paper);
+  box-shadow: var(--shadow);
+  font-size: .875rem;
+  animation: float 7s 1s ease-in-out infinite;
+}
+.plan-card__head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: .75rem;
+  font-weight: 700;
+}
+.plan-card__id { color: var(--c-muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+.plan-card__list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .45rem 0;
+  border-bottom: 1px dashed var(--c-line);
+  color: var(--c-ink-2);
+}
+.plan-card__list b { font-weight: 600; color: var(--c-ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.plan-card__total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-top: .7rem;
+}
+.plan-card__total span { font-size: .78rem; color: var(--c-muted); }
+.plan-card__total b { font-family: var(--ff-serif); font-size: 1.3rem; font-weight: 600; color: var(--c-green); white-space: nowrap; }
+
+/* чип WhatsApp */
+.wa-chip {
+  position: absolute;
+  top: 10%;
+  right: -6%;
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  padding: .7rem 1.1rem .7rem .75rem;
+  border-radius: var(--radius-pill);
+  background: var(--c-paper);
+  box-shadow: var(--shadow);
+  font-size: .8rem;
+  line-height: 1.25;
+  color: var(--c-ink-2);
+  animation: float 6s ease-in-out infinite;
+  transition: box-shadow .3s;
+}
+.wa-chip:hover { box-shadow: 0 0 0 2px var(--c-wa), var(--shadow); }
+.wa-chip svg { width: 34px; height: 34px; padding: 7px; border-radius: 50%; background: var(--c-wa); color: #fff; flex: none; }
+.wa-chip b { display: block; font-size: .9rem; color: var(--c-ink); }
+
+@media (max-width: 1100px) {
+  .plan-card { left: -6%; }
+  .wa-chip { right: -2%; }
+}
+
+@media (max-width: 900px) {
+  .hero__grid { grid-template-columns: 1fr; }
+  .hero__visual { justify-self: center; max-width: 420px; aspect-ratio: 1 / 1.05; margin-top: 1rem; }
+  .plan-card { left: -2%; }
+  .wa-chip { right: -2%; }
+}
+
+@media (max-width: 520px) {
+  .hero__title em { white-space: normal; }
+  .hero__facts { grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .hero__cta .btn { width: 100%; }
+  .plan-card { left: 0; width: 82%; }
+  .wa-chip { right: 0; top: 4%; }
+}

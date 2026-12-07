@@ -1,0 +1,90 @@
+/* ---------- служебные ---------- */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px; left: 12px;
+  z-index: 100;
+  padding: .7rem 1rem;
+  border-radius: var(--radius-s);
+  background: var(--c-ink);
+  color: var(--c-paper);
+  transform: translateY(-160%);
+  transition: transform .2s;
+}
+.skip-link:focus { transform: none; }
+
+/* ---------- кнопки ---------- */
+.btn {
+  --btn-bg: var(--c-ink);
+  --btn-fg: var(--c-paper);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  min-height: 54px;
+  padding: .85rem 1.6rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-weight: 600;
+  font-size: .975rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform .3s var(--ease), background-color .3s, color .3s, border-color .3s;
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--c-accent);
+  transform: translateY(101%);
+  border-radius: inherit;
+  transition: transform .45s var(--ease);
+}
+.btn:hover::before { transform: none; }
+.btn:active { transform: scale(.98); }
+
+.btn svg { width: 20px; height: 20px; flex: none; }
+.btn__arrow { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s var(--ease); }
+.btn:hover .btn__arrow { transform: translateX(4px); }
+
+.btn--primary { --btn-bg: var(--c-green); }
+
+.btn--ghost {
+  --btn-bg: transparent;
+  --btn-fg: var(--c-ink);
+  border-color: var(--c-ink);
+}
+.btn--ghost::before { background: var(--c-ink); }
+.btn--ghost:hover { color: var(--c-paper); }
+
+.btn--wa { --btn-bg: var(--c-wa); }
+.btn--wa::before { background: var(--c-green); }
+
+.btn--sm { min-height: 44px; padding: .6rem 1.2rem; font-size: .9rem; }
+.btn--block { width: 100%; }
+
+.round-btn {
+  display: grid;
+  place-items: center;
+  width: 52px; height: 52px;
+  border: 1px solid var(--c-ink);
+  border-radius: 50%;
+  transition: background-color .25s, color .25s, opacity .25s;
+}
+.round-btn svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.round-btn:hover:not(:disabled) { background: var(--c-ink); color: var(--c-paper); }
+.round-btn:disabled { opacity: .3; cursor: default; }
+

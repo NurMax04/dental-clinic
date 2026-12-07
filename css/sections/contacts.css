@@ -1,0 +1,86 @@
+.contacts { padding-top: 0; }
+
+.contacts__grid {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: stretch;
+  padding-top: var(--section-y);
+  border-top: 1px solid var(--c-line);
+}
+.contacts__info .h2 { margin-bottom: 2rem; }
+
+.contacts__list { display: grid; gap: 1.25rem; margin-bottom: 2rem; }
+.contacts__list > div {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--c-line);
+}
+.contacts__list dt { font-size: .85rem; color: var(--c-muted); padding-top: .15rem; }
+.contacts__list dd { font-weight: 500; }
+.contacts__list dd small { font-weight: 400; color: var(--c-ink-2); }
+.contacts__list a { transition: color .2s; }
+.contacts__list a:hover { color: var(--c-accent); }
+
+.contacts__links { display: flex; flex-wrap: wrap; gap: .6rem; }
+
+.contacts__map {
+  position: relative;
+  min-height: 440px;
+  border-radius: var(--radius-l);
+  overflow: hidden;
+  background:
+    linear-gradient(rgb(23 32 30 / .06) 1px, transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(90deg, rgb(23 32 30 / .06) 1px, transparent 1px) 0 0 / 44px 44px,
+    var(--c-sage);
+}
+.contacts__map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: grayscale(.35) contrast(1.05); }
+
+.contacts__map-btn {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .3rem;
+  width: 100%;
+}
+.contacts__map-btn b { font-family: var(--ff-serif); font-size: 1.5rem; font-weight: 500; margin-top: 1rem; }
+.contacts__map-btn span:last-child {
+  font-size: .9rem;
+  font-weight: 600;
+  padding: .55rem 1.1rem;
+  margin-top: .5rem;
+  border-radius: var(--radius-pill);
+  background: var(--c-ink);
+  color: var(--c-paper);
+  transition: background-color .25s;
+}
+.contacts__map-btn:hover span:last-child { background: var(--c-accent); }
+
+.contacts__pin {
+  position: relative;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--c-accent);
+  box-shadow: 0 0 0 6px rgb(200 100 63 / .25);
+}
+.contacts__pin::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid var(--c-accent);
+  animation: pulse-ring 2.2s var(--ease) infinite;
+}
+
+@media (max-width: 900px) {
+  .contacts__grid { grid-template-columns: 1fr; }
+  .contacts__map { min-height: 340px; }
+}
+@media (max-width: 480px) {
+  .contacts__list > div { grid-template-columns: 1fr; gap: .25rem; }
+}
